@@ -19,20 +19,7 @@ import org.springframework.web.cors.CorsConfiguration;
 import org.springframework.web.cors.CorsConfigurationSource;
 import org.springframework.web.cors.UrlBasedCorsConfigurationSource;
 
-/**
- * Security setup for the Globb API.
- *
- * The frontend (as of this writing) stores the JWT client-side and decodes it
- * locally, but does NOT send it as an `Authorization` header on portfolio
- * requests — see backend/README.md's note in the original Node service. To
- * keep this a drop-in replacement, the endpoints below stay open the same way
- * the Node/Express app did (no auth middleware on any route).
- *
- * The {@link JwtAuthenticationFilter} is still wired in and will populate the
- * SecurityContext whenever a valid `Authorization: Bearer <token>` header IS
- * present, so protecting a route later is just a matter of adding
- * `.authenticated()` for that path below — no further filter changes needed.
- */
+
 @Configuration
 @EnableWebSecurity
 public class SecurityConfig {

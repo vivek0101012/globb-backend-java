@@ -39,6 +39,8 @@ dependencies {
     // Security (BCrypt password hashing, security filter chain)
     implementation 'org.springframework.boot:spring-boot-starter-security'
 
+
+
     // JWT
     implementation "io.jsonwebtoken:jjwt-api:${jjwtVersion}"
     runtimeOnly "io.jsonwebtoken:jjwt-impl:${jjwtVersion}"

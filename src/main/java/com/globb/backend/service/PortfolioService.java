@@ -83,6 +83,9 @@ public class PortfolioService {
         User user = userRepository.findByIdForUpdate(request.getUserId())
             .orElseThrow(UserNotFoundException::new);
 
+
+        // fetch the stock price from backend here and verify dont trust the user
+
         BigDecimal cost = request.getPrice().multiply(BigDecimal.valueOf(request.getQuantity()));
 
         if (user.getBalance().compareTo(cost) < 0) {
@@ -142,6 +145,9 @@ public class PortfolioService {
         if (holding.getCurrentQuantity() < request.getQuantity()) {
             throw new InsufficientSharesException();
         }
+
+
+        // dont trust teh prices from user
 
         holding.setCurrentQuantity(holding.getCurrentQuantity() - request.getQuantity());
         portfolioRepository.save(holding);
